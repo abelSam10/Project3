@@ -10,6 +10,7 @@ class View extends JFrame {
   private JButton lineButton;
   private JButton deleteButton;
   private JButton labelButton;
+  private JButton circleButton;
   private JButton selectButton;
   private JButton saveButton;
   private JButton openButton;
@@ -35,6 +36,7 @@ class View extends JFrame {
     private MouseListener currentMouseListener;
     private KeyListener currentKeyListener;
     private FocusListener currentFocusListener;
+    private MouseMotionListener currentMouseMotionListener;
     public DrawingPanel() {
       setLayout(null);
     }
@@ -56,6 +58,11 @@ class View extends JFrame {
       removeMouseListener(currentMouseListener);
       currentMouseListener =  newListener;
       super.addMouseListener(newListener);
+    }
+    public void addMouseMotionListener(MouseMotionListener newListener) {
+      removeMouseMotionListener(currentMouseMotionListener);
+      currentMouseMotionListener =  newListener;
+      super.addMouseMotionListener(newListener);
     }
     public void addKeyListener(KeyListener newListener) {
       removeKeyListener(currentKeyListener);
@@ -92,6 +99,7 @@ class View extends JFrame {
     contentpane.add(drawingPanel);
     lineButton= new LineButton(undoManager, this, drawingPanel);
     labelButton = new LabelButton(undoManager, this, drawingPanel);
+    circleButton = new CircleButton(undoManager, this, drawingPanel);
     selectButton= new SelectButton(undoManager, this, drawingPanel);
     deleteButton= new DeleteButton(undoManager);
     saveButton= new SaveButton(undoManager, this);
@@ -100,6 +108,7 @@ class View extends JFrame {
     redoButton = new RedoButton(undoManager);
     buttonPanel.add(lineButton);
     buttonPanel.add(labelButton);
+    buttonPanel.add(circleButton);
     buttonPanel.add(selectButton);
     buttonPanel.add(deleteButton);
     buttonPanel.add(saveButton);
