@@ -14,6 +14,12 @@ public class NewSwingUI implements UIContext {
   public  void setGraphics(Graphics graphics) {
     this.graphics = graphics;
   }
+  public void drawCircle(Point center, double radius) {
+    int x = (int) Math.round(center.getX() - radius);
+    int y = (int) Math.round(center.getY() - radius);
+    int diameter = (int) Math.round(2.0 * radius);
+    graphics.drawOval(x, y, diameter, diameter);
+  }
   public void drawLabel(String s, Point p) {
     if (p != null) {
       if (s != null) {
@@ -43,3 +49,4 @@ public class NewSwingUI implements UIContext {
   }
  
 }
+
