@@ -11,6 +11,7 @@ class View extends JFrame {
   private JButton deleteButton;
   private JButton labelButton;
   private JButton circleButton;
+  private JButton polygonButton;
   private JButton selectButton;
   private JButton saveButton;
   private JButton openButton;
@@ -100,6 +101,7 @@ class View extends JFrame {
     lineButton= new LineButton(undoManager, this, drawingPanel);
     labelButton = new LabelButton(undoManager, this, drawingPanel);
     circleButton = new CircleButton(undoManager, this, drawingPanel);
+    polygonButton = new PolygonButton(undoManager, this, drawingPanel);
     selectButton= new SelectButton(undoManager, this, drawingPanel);
     deleteButton= new DeleteButton(undoManager);
     saveButton= new SaveButton(undoManager, this);
@@ -109,13 +111,14 @@ class View extends JFrame {
     buttonPanel.add(lineButton);
     buttonPanel.add(labelButton);
     buttonPanel.add(circleButton);
+    buttonPanel.add(polygonButton);
     buttonPanel.add(selectButton);
     buttonPanel.add(deleteButton);
     buttonPanel.add(saveButton);
     buttonPanel.add(openButton);
     buttonPanel.add(undoButton);
     buttonPanel.add(redoButton);
-    this.setSize(600, 400);
+    this.setSize(1000, 500); // I increased this so buttons are not hidden because window is too small --Ethan
   }
   public void refresh() {
     // code to access the Model update the contents of the drawing panel.
