@@ -30,4 +30,9 @@ public class Circle extends Item {
   public void render(UIContext uiContext) {
     uiContext.drawCircle(new Point(center), radius);
   }
+
+  @Override
+  public void translate(int dx, int dy) {
+    center.translate(dx, dy);
+  }
 }

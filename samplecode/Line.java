@@ -20,6 +20,13 @@ public class Line extends Item {
   public void render(UIContext uiContext) {
     uiContext.drawLine(point1, point2);
   }
+  public void translate(int dx, int dy) {
+    point1.translate(dx, dy);
+    // a line finished with one point uses the same Point object for both ends
+    if (point2 != point1) {
+      point2.translate(dx, dy);
+    }
+  }
   public void setPoint1(Point point) {
     point1 = point;
   }

@@ -45,4 +45,12 @@ public class Polygon extends Item {
             uiContext.drawLine(previous, (Point) vertices.firstElement());
         }
     }
+
+    @Override
+    public void translate(int dx, int dy) {
+        Enumeration enumeration = vertices.elements();
+        while (enumeration.hasMoreElements()) {
+            ((Point) enumeration.nextElement()).translate(dx, dy);
+        }
+    }
 }

@@ -19,6 +19,9 @@ public class Label extends Item {
  public void render(UIContext uiContext) {
    uiContext.drawLabel(text, startingPoint);
   }
+  public void translate(int dx, int dy) {
+    startingPoint.translate(dx, dy);
+  }
   public String getText() {
     return text;
   }

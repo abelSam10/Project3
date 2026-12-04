@@ -13,6 +13,7 @@ class View extends JFrame {
   private JButton circleButton;
   private JButton polygonButton;
   private JButton selectButton;
+  private JButton moveButton;
   private JButton saveButton;
   private JButton openButton;
   private JButton undoButton;
@@ -103,6 +104,7 @@ class View extends JFrame {
     circleButton = new CircleButton(undoManager, this, drawingPanel);
     polygonButton = new PolygonButton(undoManager, this, drawingPanel);
     selectButton= new SelectButton(undoManager, this, drawingPanel);
+    moveButton = new MoveButton(undoManager, this, drawingPanel);
     deleteButton= new DeleteButton(undoManager);
     saveButton= new SaveButton(undoManager, this);
     openButton= new OpenButton(undoManager, this);
@@ -113,6 +115,7 @@ class View extends JFrame {
     buttonPanel.add(circleButton);
     buttonPanel.add(polygonButton);
     buttonPanel.add(selectButton);
+    buttonPanel.add(moveButton);
     buttonPanel.add(deleteButton);
     buttonPanel.add(saveButton);
     buttonPanel.add(openButton);

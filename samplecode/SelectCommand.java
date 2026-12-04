@@ -2,6 +2,7 @@ import java.awt.*;
 import java.util.*;
 public class SelectCommand extends Command {
   private Item item;
+  private boolean unselecting = false;
   public SelectCommand() {
   }
   public boolean setPoint(Point point) {
@@ -15,10 +16,24 @@ public class SelectCommand extends Command {
         break;
       }
     }
+    // no unselected item here, so check for a selected item to unselect
+    enumeration = model.getSelectedItems();
+    while (!found && enumeration.hasMoreElements()) {
+      item = (Item)(enumeration.nextElement());
+      if (item.includes(point)) {
+        unselecting = true;
+        model.unSelect(item);
+        found = true;
+      }
+    }
 	return found;
   }
   public boolean undo() {
-    model.unSelect(item);
+    if (unselecting) {
+      model.markSelected(item);
+    } else {
+      model.unSelect(item);
+    }
     return true;
   }
   public boolean  redo() {
@@ -26,6 +41,10 @@ public class SelectCommand extends Command {
     return true;
   }
   public void execute() {
-    model.markSelected(item);
+    if (unselecting) {
+      model.unSelect(item);
+    } else {
+      model.markSelected(item);
+    }
   }
 }
